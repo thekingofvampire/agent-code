@@ -1,0 +1,24 @@
+/**
+ * 样式入口文件
+ * 按顺序导入所有样式
+ */
+
+// 1. 导入 Tailwind CSS（禁用了 preflight）
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+// 2. 导入变量和 mixins
+@import './variables.scss';
+@import './mixins.scss';
+
+// 3. 导入全局样式
+@import './globals.scss';
+
+// 4. 导入 Ant Design 自定义样式
+@import './antd-custom.scss';
+
+// 5. 导入组件样式（后续添加）
+@import './components/chat.scss';
+@import './components/message.scss';
+@import './components/layout.scss';

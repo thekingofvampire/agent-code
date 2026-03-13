@@ -1,0 +1,246 @@
+/**
+ * 聊天容器样式
+ */
+
+@import '../variables.scss';
+@import '../mixins.scss';
+
+.chat-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $body-background;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-header {
+  height: $header-height;
+  padding: 0 $spacing-lg;
+  background: $component-background;
+  border-bottom: 1px solid $border-color-split;
+  @include flex-between;
+  @include elevation-1;
+  z-index: 10;
+  flex-shrink: 0;
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 500;
+    color: $heading-color;
+    @include text-ellipsis(1);
+    max-width: 300px;
+  }
+
+  &__actions {
+    @include flex-center;
+    gap: $spacing-sm;
+
+    button {
+      @include flex-center;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $border-radius-base;
+      transition: all $animation-duration-base;
+
+      &:hover {
+        background: $background-color-light;
+      }
+    }
+  }
+}
+
+.chat-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: $spacing-lg;
+  @include custom-scrollbar(8px, #f0f0f0, #bfbfbf);
+  position: relative;
+
+  &--empty {
+    @include flex-center;
+    flex-direction: column;
+    color: $text-color-secondary;
+
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: $spacing-lg;
+      opacity: 0.3;
+    }
+
+    .empty-text {
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+// 回到底部按钮
+.scroll-to-bottom-button {
+  position: absolute;
+  bottom: $spacing-lg;
+  right: $spacing-lg;
+  width: 48px;
+  height: 48px;
+  @include elevation-2;
+  z-index: 10;
+  animation: fadeInUp 0.3s ease-out;
+
+  &:hover {
+    @include elevation-3;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-input-area {
+  padding: $spacing-lg;
+  background: $component-background;
+  border-top: 1px solid $border-color-split;
+  @include elevation-1;
+  flex-shrink: 0;
+
+  .chat-input-wrapper {
+    position: relative;
+    @include card;
+    padding: 0;
+    overflow: hidden;
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      max-height: 200px;
+      padding: $spacing-md;
+      border: none;
+      resize: none;
+      font-size: $font-size-base;
+      line-height: 1.5;
+      color: $text-color;
+      background: transparent;
+
+      &:focus {
+        outline: none;
+      }
+
+      &::placeholder {
+        color: $text-color-disabled;
+      }
+    }
+
+    .chat-input-actions {
+      @include flex-between;
+      padding: $spacing-sm $spacing-md;
+      border-top: 1px solid $border-color-split;
+      background: $background-color-light;
+
+      &__left {
+        @include flex-start;
+        gap: $spacing-sm;
+      }
+
+      &__right {
+        button {
+          padding: $spacing-sm $spacing-lg;
+          border-radius: $border-radius-base;
+          font-size: $font-size-sm;
+          min-width: 100px;
+          transition: all $animation-duration-base;
+
+          &.ant-btn-dangerous {
+            animation: pulse 2s infinite;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 77, 79, 0);
+  }
+}
+
+.typing-indicator {
+  @include flex-start;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  color: $text-color-secondary;
+
+  &__dots {
+    @include flex-center;
+    gap: 4px;
+
+    span {
+      width: 6px;
+      height: 6px;
+      background: $text-color-secondary;
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+// 响应式
+@include mobile {
+  .chat-header {
+    padding: 0 $spacing-md;
+
+    &__title {
+      max-width: 200px;
+    }
+  }
+
+  .chat-content {
+    padding: $spacing-md;
+  }
+
+  .chat-input-area {
+    padding: $spacing-md;
+  }
+
+  .scroll-to-bottom-button {
+    bottom: $spacing-md;
+    right: $spacing-md;
+    width: 40px;
+    height: 40px;
+  }
+}

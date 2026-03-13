@@ -1,0 +1,303 @@
+/**
+ * 消息样式
+ */
+
+@import '../variables.scss';
+@import '../mixins.scss';
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-md 0;
+}
+
+.message-item {
+  display: flex;
+  gap: $spacing-md;
+  animation: slideIn $animation-duration-base ease-out;
+
+  &--user {
+    flex-direction: row-reverse;
+
+    .message-content {
+      background: $message-bubble-user-bg;
+      color: #ffffff;
+      border-radius: $border-radius-base $border-radius-base 0 $border-radius-base;
+
+      a {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      code {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+      }
+    }
+
+    .message-actions {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &--assistant {
+    .message-content {
+      background: $message-bubble-bg;
+      color: $text-color;
+      border-radius: $border-radius-base $border-radius-base $border-radius-base 0;
+    }
+  }
+
+  &--streaming {
+    .message-content {
+      position: relative;
+
+      &::after {
+        content: '▋';
+        animation: blink 1s infinite;
+        margin-left: 2px;
+      }
+    }
+  }
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  @include flex-center;
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 500;
+  background: $primary-color;
+  color: #ffffff;
+
+  &--user {
+    background: $primary-color;
+  }
+
+  &--assistant {
+    background: $success-color;
+  }
+}
+
+.message-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  max-width: $message-bubble-max-width;
+}
+
+.message-content {
+  padding: $message-bubble-padding;
+  border-radius: $border-radius-base;
+  word-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.6;
+  @include transition(all $animation-duration-base);
+
+  p {
+    margin: 0 0 $spacing-sm;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Markdown 样式
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: $spacing-md 0 $spacing-sm;
+    font-weight: 600;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  ul,
+  ol {
+    margin: $spacing-sm 0;
+    padding-left: $spacing-lg;
+    list-style: initial;
+
+    li {
+      margin: $spacing-xs 0;
+      line-height: 1.6;
+    }
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  blockquote {
+    margin: $spacing-md 0;
+    padding: $spacing-sm $spacing-md;
+    border-left: 4px solid $border-color-base;
+    background: $background-color-light;
+    color: $text-color-secondary;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  pre {
+    margin: $spacing-md 0;
+    padding: $spacing-md;
+    background: #f6f8fa;
+    border-radius: $border-radius-base;
+    overflow-x: auto;
+    @include custom-scrollbar(6px, #e1e4e8, #bfbfbf);
+
+    code {
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+
+  code {
+    padding: 2px 6px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: $border-radius-sm;
+    font-size: 85%;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  }
+
+  table {
+    margin: $spacing-md 0;
+    border-collapse: collapse;
+    width: 100%;
+
+    th,
+    td {
+      padding: $spacing-sm $spacing-md;
+      border: 1px solid $border-color-base;
+      text-align: left;
+    }
+
+    th {
+      background: $background-color-light;
+      font-weight: 600;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    border-radius: $border-radius-base;
+    margin: $spacing-sm 0;
+  }
+
+  hr {
+    margin: $spacing-md 0;
+    border: none;
+    border-top: 1px solid $border-color-split;
+  }
+}
+
+.message-meta {
+  @include flex-start;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $text-color-secondary;
+  padding: 0 $spacing-xs;
+}
+
+.message-time {
+  font-size: $font-size-sm;
+  color: $text-color-disabled;
+}
+
+.message-actions {
+  @include flex-start;
+  gap: $spacing-xs;
+  opacity: 0;
+  transition: opacity $animation-duration-base;
+
+  .message-item:hover & {
+    opacity: 1;
+  }
+
+  button {
+    padding: $spacing-xs;
+    color: $text-color-secondary;
+    border-radius: $border-radius-sm;
+    @include flex-center;
+    transition: all $animation-duration-base;
+
+    &:hover {
+      color: $primary-color;
+      background: $background-color-light;
+    }
+  }
+}
+
+.message-step-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 2px $spacing-sm;
+  background: rgba($primary-color, 0.1);
+  color: $primary-color;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 500;
+
+  &--intent {
+    background: rgba($info-color, 0.1);
+    color: $info-color;
+  }
+
+  &--plan {
+    background: rgba($warning-color, 0.1);
+    color: $warning-color;
+  }
+
+  &--response {
+    background: rgba($success-color, 0.1);
+    color: $success-color;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+// 响应式
+@include mobile {
+  .message-body {
+    max-width: 85%;
+  }
+
+  .message-content {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+}

@@ -1,0 +1,38 @@
+"""
+API 配置文件
+请在此文件中配置 API Token 和其他敏感信息
+"""
+
+# API Token 配置
+# 从浏览器开发者工具中获取 Authorization 和 Cookie
+API_TOKEN = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1aFFvMm5lR1MwWkkxSXAwWXhPZFlqS09YdHNFQjJWRDhQN0lWbTZKNkFnIn0.eyJleHAiOjE3NzM1NjY4MzUsImlhdCI6MTc3MzM4NTM0MCwiYXV0aF90aW1lIjoxNzczMzA3NjM1LCJqdGkiOiJvbnJ0YWM6MTcxYTNlMzItNzE4OC1jM2QwLWVlODMtYjI3ODVmM2EyZmYxIiwiaXNzIjoiaHR0cHM6Ly9rZXljbG9hay5pbmdrYS1pbnRlcm5hbC5jbi9hdXRoL3JlYWxtcy9hZG1pbl9wb3J0YWwiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiNjIwMzlkNTYtYTFkZC00MWE5LTgzZDMtY2UzYzdkZjg2NWIwIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibWV0YWRhdGEiLCJzaWQiOiIwMjAxMjA3YS0xNThkLTQ0ZTUtOTdkNy1jNjAzOWQ5NDY0ZWUiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1hZG1pbl9wb3J0YWwiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJzY29wZSI6Im9wZW5pZCBwaG9uZSBhZGRyZXNzIGVtYWlsIHByb2ZpbGUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYWRkcmVzcyI6e30sIm5hbWUiOiJFZ2cgSHVhbmciLCJncm91cHMiOlsiL0FMTF9VU0VSIl0sInByZWZlcnJlZF91c2VybmFtZSI6ImVnZy5odWFuZzFAaW5na2EuY29tIiwiZ2l2ZW5fbmFtZSI6IkVnZyIsImZhbWlseV9uYW1lIjoiSHVhbmciLCJlbWFpbCI6ImVnZy5odWFuZzFAaW5na2EuY29tIn0.vWiVtQ7ac1I_rK6TDkhvmEgRDiDWFoptxjyUu_bglFTZGK_TWGJAN32zjMAH4FCDrCs07twB9CBIu0U7aJ3QI0FYiizkusi84eT4mC7GAYZeny3LCBwpO9nWy8F-I35RcUQDnatRGeLnKVI_UZeXUxGzi94QTv2EHjX8ka51pU0_2uh9xQMWfOX8abJcgPTL3FTPGuRx4jly9tAgJi71jE0brneIFt1fgo0hXXQ9OQHUj7nNB-Ev-ZDVpaJo1LDWJlNu3tVD1IvLB0hxmgR3nWtGsueDTDgt2-mC0BWEcuNxBqc6z6FJBxl-XuXnu7KoUB8ZRHY_1-KA5z3KbKx2TA"
+AP_TOKEN = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1aFFvMm5lR1MwWkkxSXAwWXhPZFlqS09YdHNFQjJWRDhQN0lWbTZKNkFnIn0.eyJleHAiOjE3NzM1NjY4MzUsImlhdCI6MTc3MzM4NTM0MCwiYXV0aF90aW1lIjoxNzczMzA3NjM1LCJqdGkiOiJvbnJ0YWM6MTcxYTNlMzItNzE4OC1jM2QwLWVlODMtYjI3ODVmM2EyZmYxIiwiaXNzIjoiaHR0cHM6Ly9rZXljbG9hay5pbmdrYS1pbnRlcm5hbC5jbi9hdXRoL3JlYWxtcy9hZG1pbl9wb3J0YWwiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiNjIwMzlkNTYtYTFkZC00MWE5LTgzZDMtY2UzYzdkZjg2NWIwIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibWV0YWRhdGEiLCJzaWQiOiIwMjAxMjA3YS0xNThkLTQ0ZTUtOTdkNy1jNjAzOWQ5NDY0ZWUiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1hZG1pbl9wb3J0YWwiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJzY29wZSI6Im9wZW5pZCBwaG9uZSBhZGRyZXNzIGVtYWlsIHByb2ZpbGUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYWRkcmVzcyI6e30sIm5hbWUiOiJFZ2cgSHVhbmciLCJncm91cHMiOlsiL0FMTF9VU0VSIl0sInByZWZlcnJlZF91c2VybmFtZSI6ImVnZy5odWFuZzFAaW5na2EuY29tIiwiZ2l2ZW5fbmFtZSI6IkVnZyIsImZhbWlseV9uYW1lIjoiSHVhbmciLCJlbWFpbCI6ImVnZy5odWFuZzFAaW5na2EuY29tIn0.vWiVtQ7ac1I_rK6TDkhvmEgRDiDWFoptxjyUu_bglFTZGK_TWGJAN32zjMAH4FCDrCs07twB9CBIu0U7aJ3QI0FYiizkusi84eT4mC7GAYZeny3LCBwpO9nWy8F-I35RcUQDnatRGeLnKVI_UZeXUxGzi94QTv2EHjX8ka51pU0_2uh9xQMWfOX8abJcgPTL3FTPGuRx4jly9tAgJi71jE0brneIFt1fgo0hXXQ9OQHUj7nNB-Ev-ZDVpaJo1LDWJlNu3tVD1IvLB0hxmgR3nWtGsueDTDgt2-mC0BWEcuNxBqc6z6FJBxl-XuXnu7KoUB8ZRHY_1-KA5z3KbKx2TA"
+
+# API 基础配置
+API_BASE_URL = "http://spica-tianji-dev.internal.ingka-dt.cn/kartvision-java/bdp2"
+
+# 请求头配置
+API_HEADERS = {
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "Connection": "keep-alive",
+    "Referer": "http://spica-tianji-dev.internal.ingka-dt.cn/kartvision/?sso=true",
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+    "language": "cn",
+}
+
+
+def get_headers():
+    """获取包含 Token 的请求头"""
+    headers = API_HEADERS.copy()
+    if API_TOKEN:
+        headers["Authorization"] = f"Bearer {API_TOKEN}"
+    return headers
+
+
+def get_cookies():
+    """获取 Cookie"""
+    cookies = {}
+    if AP_TOKEN:
+        cookies["ap_token"] = AP_TOKEN
+    return cookies

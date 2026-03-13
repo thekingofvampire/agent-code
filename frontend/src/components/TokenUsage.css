@@ -1,0 +1,44 @@
+/**
+ * Token 使用信息样式
+ */
+
+.token-usage {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #666;
+}
+
+.token-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.token-icon {
+  font-size: 14px;
+}
+
+.token-text {
+  font-weight: 500;
+}
+
+.token-detail {
+  margin-left: 4px;
+  color: #999;
+  font-weight: normal;
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  .token-usage {
+    background: rgba(255, 255, 255, 0.05);
+    color: #aaa;
+  }
+
+  .token-detail {
+    color: #666;
+  }
+}

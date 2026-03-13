@@ -1,0 +1,353 @@
+/**
+ * 全局样式
+ * 应用于整个应用的基础样式
+ */
+
+@import './variables.scss';
+@import './mixins.scss';
+
+// 重置和基础样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $text-color;
+  background: $body-background;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+// 链接样式
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $animation-duration-base;
+
+  &:hover {
+    color: lighten($primary-color, 10%);
+  }
+
+  &:active {
+    color: darken($primary-color, 10%);
+  }
+}
+
+// 标题样式
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $heading-color;
+  font-weight: 500;
+  margin: 0;
+}
+
+h1 {
+  font-size: 38px;
+  line-height: 1.23;
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 1.35;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+h4 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+h5 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h6 {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+// 段落样式
+p {
+  margin: 0 0 1em;
+  line-height: 1.5715;
+}
+
+// 代码样式
+code {
+  padding: 2px 6px;
+  background: $code-bg;
+  border: 1px solid $code-border;
+  border-radius: $border-radius-sm;
+  color: $code-color;
+  font-size: 85%;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+pre {
+  padding: $spacing-md;
+  background: $code-bg;
+  border: 1px solid $code-border;
+  border-radius: $border-radius-base;
+  overflow-x: auto;
+  line-height: 1.5;
+
+  code {
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: inherit;
+  }
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $background-color-light;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $border-color-base;
+  border-radius: 4px;
+
+  &:hover {
+    background: darken($border-color-base, 10%);
+  }
+}
+
+// 选择文本样式
+::selection {
+  background: rgba($primary-color, 0.2);
+  color: $text-color;
+}
+
+::-moz-selection {
+  background: rgba($primary-color, 0.2);
+  color: $text-color;
+}
+
+// 输入框占位符样式
+::placeholder {
+  color: $text-color-disabled;
+  opacity: 1;
+}
+
+:-ms-input-placeholder {
+  color: $text-color-disabled;
+}
+
+::-ms-input-placeholder {
+  color: $text-color-disabled;
+}
+
+// 禁用状态
+[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+// 图片样式
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+// 列表样式
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// 按钮重置
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// 表格样式
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+// 分隔线
+hr {
+  border: 0;
+  border-top: 1px solid $border-color-split;
+  margin: $spacing-lg 0;
+}
+
+// 工具类
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-ellipsis {
+  @include text-ellipsis(1);
+}
+
+.text-ellipsis-2 {
+  @include text-ellipsis(2);
+}
+
+.text-ellipsis-3 {
+  @include text-ellipsis(3);
+}
+
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-start {
+  @include flex-start;
+}
+
+.flex-end {
+  @include flex-end;
+}
+
+.no-select {
+  @include no-select;
+}
+
+// 动画类
+.fade-in {
+  animation: fadeIn $animation-duration-base ease-in;
+}
+
+.slide-in {
+  animation: slideIn $animation-duration-base ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// 响应式隐藏
+@include mobile {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@include tablet {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+@include desktop {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+// 加载状态
+.loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid $primary-color;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: loading 0.8s linear infinite;
+  }
+}
+
+@keyframes loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 卡片样式
+.card {
+  @include card;
+  padding: $spacing-lg;
+}
+
+// 容器样式
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 $spacing-lg;
+}
