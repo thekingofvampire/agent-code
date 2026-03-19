@@ -5,7 +5,7 @@
 
 import { AgentState, IntentOutput, ConfidenceLevel, TaskComplexity } from '../types/graph';
 import llmService from '../services/llmService';
-import messageStore from '../storage/messageStore';
+import { createSystemMessage, createUserMessage } from '../utils/messageHelper';
 import { getScenarioConfig } from '../config/scenarioConfig';
 import { ScenarioType } from '../types/scenario';
 import logger from '../utils/logger';
@@ -23,8 +23,8 @@ export async function intentNode(state: AgentState): Promise<Partial<AgentState>
 
     // 构建 intent 识别的消息
     const messages = [
-      messageStore.createSystemMessage(intentConfig.params.systemPrompt || '', 'temp'),
-      messageStore.createUserMessage(state.userMessage, 'temp')
+      createSystemMessage(intentConfig.params.systemPrompt || '', 'temp'),
+      createUserMessage(state.userMessage, 'temp')
     ];
 
     // 记录节点开始，包含完整的 prompt
@@ -56,16 +56,6 @@ export async function intentNode(state: AgentState): Promise<Partial<AgentState>
 
     // 解析 intent 结果
     const intentResult = parseIntentResult(intentContent);
-
-    // 关键步骤：记录 Intent 识别结果
-    logger.info('Intent Recognition Result', {
-      conversationId: state.conversationId,
-      intent: intentResult.intent,
-      confidence: intentResult.confidence,
-      complexity: intentResult.complexity,
-      requiresPlan: intentResult.requiresPlan,
-      requiresCognitivePlan: intentResult.requiresCognitivePlan
-    });
 
     const output = {
       intent: intentResult.intent,
@@ -113,10 +103,20 @@ export async function intentNode(state: AgentState): Promise<Partial<AgentState>
  */
 function parseIntentResult(intentContent: string): IntentOutput {
   try {
-    // 尝试解析 JSON 格式的响应
-    const jsonMatch = intentContent.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      const parsed = JSON.parse(jsonMatch[0]);
+    // 尝试解析 JSON 格式的响应 - 改进正则表达式
+    // 匹配 ```json 代码块中的内容或直接的 JSON 对象
+    const jsonBlockMatch = intentContent.match(/```json\s*(\{[\s\S]*?\})\s*```/);
+    const directJsonMatch = intentContent.match(/(\{[\s\S]*?\})/);
+    
+    let jsonStr = '';
+    if (jsonBlockMatch) {
+      jsonStr = jsonBlockMatch[1];
+    } else if (directJsonMatch) {
+      jsonStr = directJsonMatch[1];
+    }
+    
+    if (jsonStr) {
+      const parsed = JSON.parse(jsonStr);
       const complexity = convertToTaskComplexity(parsed.complexity);
       const requiresPlan = shouldRequirePlan(parsed.intent, complexity);
       
@@ -129,44 +129,16 @@ function parseIntentResult(intentContent: string): IntentOutput {
         metadata: parsed
       };
     }
-  } catch (error) {
+  } catch (error: any) {
+    console.log('❌ JSON Parsing Failed:', {
+      error: error.message,
+      content: intentContent.substring(0, 500)
+    });
     logger.warn('Failed to parse intent as JSON, using fallback', { error });
   }
 
-  // 回退：基于关键词识别
-  // const lowerContent = intentContent.toLowerCase();
-
-  // if (lowerContent.includes('plan') || lowerContent.includes('步骤') || lowerContent.includes('如何')) {
-  //   return {
-  //     intent: 'plan_request',
-  //     confidence: ConfidenceLevel.HIGH,
-  //     complexity: TaskComplexity.MODERATE,
-  //     requiresPlan: true,
-  //     requiresCognitivePlan: false
-  //   };
-  // }
-
-  // if (lowerContent.includes('code') || lowerContent.includes('代码') || lowerContent.includes('编程')) {
-  //   return {
-  //     intent: 'code_request',
-  //     confidence: ConfidenceLevel.HIGH,
-  //     complexity: TaskComplexity.MODERATE,
-  //     requiresPlan: true,
-  //     requiresCognitivePlan: false
-  //   };
-  // }
-
-  // if (lowerContent.includes('architect') || lowerContent.includes('design') || lowerContent.includes('架构') || lowerContent.includes('设计')) {
-  //   return {
-  //     intent: 'analysis_request',
-  //     confidence: ConfidenceLevel.MEDIUM,
-  //     complexity: TaskComplexity.COMPLEX,
-  //     requiresPlan: true,
-  //     requiresCognitivePlan: true
-  //   };
-  // }
-
-  // 默认：简单对话
+  // 回退：默认为简单对话
+  console.log('⚠️ Using fallback parsing for intent');
   return {
     intent: 'chat',
     confidence: ConfidenceLevel.MEDIUM,
@@ -225,8 +197,8 @@ function convertToTaskComplexity(complexity: any): TaskComplexity {
  * @returns 是否需要计划
  */
 function shouldRequirePlan(intent: string, complexity: TaskComplexity): boolean {
-  // 简单任务通常不需要计划
-  if (complexity === TaskComplexity.SIMPLE) {
+  // 简单任务通常不需要计划（但数据分析除外）
+  if (complexity === TaskComplexity.SIMPLE && intent !== 'data_analysis') {
     return false;
   }
 
@@ -237,7 +209,8 @@ function shouldRequirePlan(intent: string, complexity: TaskComplexity): boolean 
     'project_planning',
     'code_request',
     'analysis_request',
-    'research_request'
+    'research_request',
+    'data_analysis'  // 新增：数据分析任务总是需要计划
   ];
 
   return planRequiredIntents.includes(intent);

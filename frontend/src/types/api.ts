@@ -81,7 +81,7 @@ export interface TokenUsage {
  * SSE 事件数据
  */
 export interface SSEEventData {
-  type: 'intent' | 'plan' | 'execute' | 'token' | 'done' | 'error' | 'tool_call' | 'tool_result' | 'token_usage';
+  type: 'intent' | 'plan' | 'execute' | 'token' | 'done' | 'error' | 'tool_call' | 'tool_result' | 'token_usage' | 'tool_start' | 'tool_end' | 'tool_error';
   content?: string;
   message?: string;
   metadata?: Record<string, any>;
@@ -93,6 +93,12 @@ export interface SSEEventData {
     execute?: TokenUsage;
     total?: TokenUsage;
   };
+  // 工具生命周期字段
+  name?: string;
+  input?: any;
+  output?: any;
+  error?: string;
+  toolCallId?: string;
 }
 
 /**

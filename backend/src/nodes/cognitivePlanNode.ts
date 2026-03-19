@@ -7,7 +7,7 @@ import { AgentState } from '../types/graph';
 import { MessageRole } from '../types/chat';
 import llmService from '../services/llmService';
 import conversationService from '../services/conversationService';
-import messageStore from '../storage/messageStore';
+import { createSystemMessage, createUserMessage } from '../utils/messageHelper';
 import { getScenarioConfig } from '../config/scenarioConfig';
 import { ScenarioType } from '../types/scenario';
 import logger from '../utils/logger';
@@ -42,14 +42,13 @@ ${state.intentRawResponse || `识别的意图：${state.intent}\n任务复杂度
 
 这是一个复杂任务，请进行全面的多维度分析和系统性规划。`;
 
-    const cognitivePlanRequestMessage = messageStore.createUserMessage(
+    const cognitivePlanRequestMessage = createUserMessage(
       cognitivePlanRequestContent,
       state.conversationId
     );
 
-    // 只使用系统提示和规划请求，不包含对话历史
     const cognitivePlanMessages = [
-      messageStore.createSystemMessage(
+      createSystemMessage(
         cognitivePlanConfig.params.systemPrompt || '',
         state.conversationId
       ),

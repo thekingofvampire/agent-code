@@ -8,6 +8,9 @@ import {
   addUserMessage,
   initStreamingMessage,
   appendStreamChunk,
+  toolCallStart,
+  toolCallEnd,
+  toolCallError,
   finalizeStream,
   setError,
   clearMessages,
@@ -78,6 +81,20 @@ export const useChat = () => {
             // 处理 token 使用信息
             if (data.type === 'token_usage') {
               tokenUsageData = data.usage;
+              return;
+            }
+
+            // 处理工具生命周期事件
+            if (data.type === 'tool_start') {
+              dispatch(toolCallStart({ toolCallId: data.toolCallId ?? '', name: data.name ?? '', input: data.input }));
+              return;
+            }
+            if (data.type === 'tool_end') {
+              dispatch(toolCallEnd({ toolCallId: data.toolCallId ?? '', name: data.name ?? '', output: data.output }));
+              return;
+            }
+            if (data.type === 'tool_error') {
+              dispatch(toolCallError({ toolCallId: data.toolCallId ?? '', name: data.name ?? '', error: data.error ?? '' }));
               return;
             }
 

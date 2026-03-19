@@ -11,6 +11,7 @@ import remarkGfm from 'remark-gfm';
 import { CopyOutlined, UserOutlined, RobotOutlined } from '@ant-design/icons';
 import { message as antMessage } from 'antd';
 import TokenUsage from '../TokenUsage';
+import { ToolCallBlock } from './ToolCallBlock';
 
 interface MessageItemProps {
   message: Message;
@@ -41,6 +42,11 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, isStreaming }
           <div className={`message-step-indicator message-step-indicator--${message.step}`}>
             {AGENT_STEP_LABELS[message.step] || message.step}
           </div>
+        )}
+
+        {/* 工具调用 */}
+        {!isUser && message.toolCalls && message.toolCalls.length > 0 && (
+          <ToolCallBlock toolCalls={message.toolCalls} />
         )}
 
         {/* 消息内容 */}

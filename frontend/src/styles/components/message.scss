@@ -301,3 +301,59 @@
     font-size: $font-size-sm;
   }
 }
+
+// ToolCallBlock
+.tool-call-block {
+  margin: 6px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-call-item {
+  border: 1px solid var(--border-color, #e8e8e8);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 12px;
+  background: var(--bg-secondary, #fafafa);
+
+  .tool-call-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--bg-tertiary, #f0f0f0);
+
+    &:hover {
+      background: var(--bg-hover, #e6e6e6);
+    }
+
+    .tool-call-name {
+      flex: 1;
+      font-weight: 500;
+      color: var(--text-primary, #333);
+    }
+
+    .tool-call-toggle {
+      font-size: 10px;
+      opacity: 0.5;
+    }
+  }
+
+  .tool-call-body {
+    transition: max-height 0.2s ease;
+    overflow-x: auto;
+
+    pre {
+      margin: 0;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 22px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: var(--text-secondary, #555);
+    }
+  }
+}

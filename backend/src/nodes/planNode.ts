@@ -7,7 +7,7 @@ import { AgentState } from '../types/graph';
 import { MessageRole } from '../types/chat';
 import llmService from '../services/llmService';
 import conversationService from '../services/conversationService';
-import messageStore from '../storage/messageStore';
+import { createSystemMessage, createUserMessage } from '../utils/messageHelper';
 import { getScenarioConfig } from '../config/scenarioConfig';
 import { ScenarioType } from '../types/scenario';
 import logger from '../utils/logger';
@@ -47,14 +47,13 @@ ${state.intentRawResponse || `识别的意图：${state.intent}\n任务复杂度
 4. 预期结果
 5. 注意事项`;
 
-    const planRequestMessage = messageStore.createUserMessage(
+    const planRequestMessage = createUserMessage(
       planRequestContent,
       state.conversationId
     );
 
-    // 只使用系统提示和规划请求，不包含对话历史
     const planMessages = [
-      messageStore.createSystemMessage(
+      createSystemMessage(
         planConfig.params.systemPrompt || '',
         state.conversationId
       ),

@@ -22,6 +22,18 @@ export interface TokenUsage {
 }
 
 /**
+ * 工具调用记录
+ */
+export interface ToolCallRecord {
+  name: string;
+  input?: any;
+  output?: any;
+  error?: string;
+  toolCallId: string;
+  status: 'running' | 'done' | 'error';
+}
+
+/**
  * 消息接口
  */
 export interface Message {
@@ -30,15 +42,16 @@ export interface Message {
   role: MessageRole;
   content: string;
   timestamp: number;
-  step?: AgentStep;  // Agent 步骤标识
-  metadata?: Record<string, any>;  // 额外元数据
+  step?: AgentStep;
+  metadata?: Record<string, any>;
   tokenUsage?: {
     intent?: TokenUsage;
     cognitivePlan?: TokenUsage;
     plan?: TokenUsage;
     execute?: TokenUsage;
     total?: TokenUsage;
-  };  // Token 使用统计
+  };
+  toolCalls?: ToolCallRecord[];
 }
 
 /**

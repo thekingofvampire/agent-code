@@ -215,7 +215,7 @@ export class AgentService {
       await conversationService.addUserMessage(conversationId, userMessage);
 
       // ===== 直接调用 executeNode（跳过 intent 和 plan） =====
-      /*
+      // /*
       const initialState: AgentState = {
         userMessage,
         conversationId,
@@ -243,8 +243,8 @@ export class AgentService {
       }
 
       return assistantMessage;
-      */
-      // /*
+      // */
+      /*
       // ===== 原始完整流程（已注释） =====
       // 3. 构建初始状态
       const initialState: AgentState = {
@@ -326,7 +326,7 @@ export class AgentService {
       }
 
       return assistantMessage;
-      // */ 
+      */ 
     } catch (error: any) {
       // 记录错误并结束流程
       await flowLogger.endFlow(`Error: ${error.message}`);

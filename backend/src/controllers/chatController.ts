@@ -66,6 +66,14 @@ export class ChatController {
           } catch {
             res.write(`data: ${JSON.stringify({ type: 'tool_call', content })}\n\n`);
           }
+        } else if (type === 'tool_start' || type === 'tool_end' || type === 'tool_error') {
+          // 工具生命周期事件
+          try {
+            const toolData = JSON.parse(content);
+            res.write(`data: ${JSON.stringify({ type, ...toolData })}\n\n`);
+          } catch {
+            res.write(`data: ${JSON.stringify({ type, content })}\n\n`);
+          }
         } else if (type === 'tool_result') {
           // 工具结果
           try {

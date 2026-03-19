@@ -7,7 +7,7 @@
 import { AgentState } from "../types/graph";
 import llmService from "../services/llmService";
 import conversationService from "../services/conversationService";
-import messageStore from "../storage/messageStore";
+import { createSystemMessage, createUserMessage } from "../utils/messageHelper";
 import { getScenarioConfig } from "../config/scenarioConfig";
 import { ScenarioType } from "../types/scenario";
 import { getStreamCallback } from "../services/agentService";
@@ -72,11 +72,11 @@ ${state.intentRawResponse}
 
     // 构建消息
     const executeMessages = [
-      messageStore.createSystemMessage(
+      createSystemMessage(
         executeConfig.params.systemPrompt || "",
         state.conversationId,
       ),
-      messageStore.createUserMessage(executionPrompt, state.conversationId),
+      createUserMessage(executionPrompt, state.conversationId),
     ];
 
     // 记录节点开始
@@ -101,12 +101,12 @@ ${state.intentRawResponse}
     // 🔧 检查是否配置了 MCP 工具
     const useMCPTools = executeConfig.tools && Object.keys(executeConfig.tools).length > 0;
     
-    if (useMCPTools) {
-      logger.info('MCP tools enabled for execute node', {
-        servers: Object.keys(executeConfig.tools || {})
-      });
-    }
-
+    // if (useMCPTools) {
+    //   logger.info('MCP tools enabled for execute node', {
+    //     servers: Object.keys(executeConfig.tools || {})
+    //   });
+    // }
+    console.log('useMCPTools-----', useMCPTools)
     // 调用模型 - LangChain 会自动处理工具调用循环
     const response = await llmService.streamChat({
       messages: executeMessages.map(m => ({ role: m.role, content: m.content })),
@@ -114,8 +114,21 @@ ${state.intentRawResponse}
       temperature: executeConfig.params.temperature,
       maxTokens: executeConfig.params.maxTokens,
       useMCPTools,
+      tools: executeConfig.tools,
       enableWebSearch: executeConfig.enableWebSearch,
-      onToken: onStream ? (token: string) => onStream('response', token) : undefined
+      onToken: onStream ? (token: string) => onStream('response', token) : undefined,
+      onToolStart: onStream
+        ? (name, input, toolCallId) =>
+            onStream('tool_start', JSON.stringify({ name, input, toolCallId }))
+        : undefined,
+      onToolEnd: onStream
+        ? (name, output, toolCallId) =>
+            onStream('tool_end', JSON.stringify({ name, output, toolCallId }))
+        : undefined,
+      onToolError: onStream
+        ? (name, error, toolCallId) =>
+            onStream('tool_error', JSON.stringify({ name, error: String(error), toolCallId }))
+        : undefined,
     });
 
     const fullResponse = response.content;

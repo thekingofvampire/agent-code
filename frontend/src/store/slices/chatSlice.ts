@@ -90,6 +90,58 @@ const chatSlice = createSlice({
       state.currentStep = action.payload.step;
     },
 
+    // 工具调用开始
+    toolCallStart(state, action: PayloadAction<{ toolCallId: string; name: string; input: any }>) {
+      if (!state.streamingMessageId || !state.currentConversationId) return;
+      const messages = state.messages[state.currentConversationId];
+      const message = messages?.find((m) => m.id === state.streamingMessageId);
+      if (message) {
+        if (!message.toolCalls) message.toolCalls = [];
+        message.toolCalls.push({
+          toolCallId: action.payload.toolCallId,
+          name: action.payload.name,
+          input: action.payload.input,
+          status: 'running',
+        });
+      }
+    },
+
+    // 工具调用结束
+    toolCallEnd(state, action: PayloadAction<{ toolCallId: string; name: string; output: any }>) {
+      if (!state.streamingMessageId || !state.currentConversationId) return;
+      const messages = state.messages[state.currentConversationId];
+      const message = messages?.find((m) => m.id === state.streamingMessageId);
+      if (message?.toolCalls) {
+        const tc = message.toolCalls.find((t) => t.toolCallId === action.payload.toolCallId);
+        if (tc) {
+          tc.output = action.payload.output;
+          tc.status = 'done';
+        } else {
+          // 没有 start 事件时直接追加
+          message.toolCalls.push({
+            toolCallId: action.payload.toolCallId,
+            name: action.payload.name,
+            output: action.payload.output,
+            status: 'done',
+          });
+        }
+      }
+    },
+
+    // 工具调用错误
+    toolCallError(state, action: PayloadAction<{ toolCallId: string; name: string; error: string }>) {
+      if (!state.streamingMessageId || !state.currentConversationId) return;
+      const messages = state.messages[state.currentConversationId];
+      const message = messages?.find((m) => m.id === state.streamingMessageId);
+      if (message?.toolCalls) {
+        const tc = message.toolCalls.find((t) => t.toolCallId === action.payload.toolCallId);
+        if (tc) {
+          tc.error = action.payload.error;
+          tc.status = 'error';
+        }
+      }
+    },
+
     // 完成流式消息
     finalizeStream(state) {
       state.isStreaming = false;
@@ -151,6 +203,9 @@ export const {
   addUserMessage,
   initStreamingMessage,
   appendStreamChunk,
+  toolCallStart,
+  toolCallEnd,
+  toolCallError,
   finalizeStream,
   setTokenUsage,
   clearMessages,

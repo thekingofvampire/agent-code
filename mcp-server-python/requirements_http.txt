@@ -1,0 +1,9 @@
+# HTTP/SSE MCP Server 依赖
+fastapi[standard]>=0.104.0
+uvicorn[standard]>=0.24.0
+starlette>=0.27.0
+
+# 原有依赖
+mcp>=1.0.0
+pandas>=2.0.0
+numpy>=1.24.0
